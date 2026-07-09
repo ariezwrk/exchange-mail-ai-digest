@@ -1,0 +1,21 @@
+# 機密設定，絕不進版控
+config.json
+
+# 執行期產生的狀態檔／log（每台機器、每次執行都會不同，不該進版控）
+logs/
+processed_mail_ids.txt
+script_run_counter.txt
+last_historical_check.txt
+ps_error.log
+*.log
+*.log.*
+
+# Python
+__pycache__/
+*.pyc
+
+# 個人手動備份習慣保留的資料夾，不進版控
+backup/
+
+# 與本專案無關的其他腳本，剛好放在同一個資料夾底下
+WindowsSecurityCheck/
