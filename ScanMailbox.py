@@ -1,5 +1,4 @@
 import time
-import json
 import sys
 import gzip
 import shutil
@@ -13,6 +12,8 @@ from exchangelib import Credentials, Account, DELEGATE, FolderCollection
 from exchangelib.errors import UnauthorizedError
 from exchangelib.protocol import Protocol
 
+import config_crypto
+
 Protocol.TIMEOUT = 60  # EWS 單次呼叫逾時，預設 120 秒偏鬆，縮短讓重試機制能更快接手
 
 # ================= 路徑設定（一律以腳本所在目錄為準，不依賴呼叫時的工作目錄） =================
@@ -23,7 +24,7 @@ os.makedirs(LOG_DIR, exist_ok=True)
 def _p(name):
     return os.path.join(BASE_DIR, name)
 
-CONFIG_FILE = _p("config.json")
+CONFIG_FILE = _p("config.dat")  # DPAPI 加密後的設定檔，見 config_crypto.py / config_tool.py
 HISTORY_FILE = _p("processed_mail_ids.txt")
 LOG_FILE = os.path.join(LOG_DIR, "mail_analyzer.log")
 COUNTER_FILE = _p("script_run_counter.txt")
@@ -60,17 +61,14 @@ logging.basicConfig(
 )
 logging.getLogger('exchangelib').setLevel(logging.WARNING)  # 關掉 exchangelib 內部雜訊（如「Assuming timezone」），避免灌爆 log
 
-# --- 2. 讀取機密設定（config.json，勿納入版本控制/備份分享） ---
+# --- 2. 讀取機密設定（config.dat，DPAPI 加密，勿納入版本控制/備份分享） ---
 def load_config():
-    if not os.path.exists(CONFIG_FILE):
-        raise FileNotFoundError(f"找不到設定檔: {CONFIG_FILE}")
-    with open(CONFIG_FILE, 'r', encoding='utf-8') as f:
-        cfg = json.load(f)
+    cfg = config_crypto.load_encrypted_config(CONFIG_FILE)
     required = ["exchange_email", "exchange_password", "gemini_api_key",
                 "telegram_bot_token", "telegram_chat_id"]
     missing = [k for k in required if not cfg.get(k)]
     if missing:
-        raise ValueError(f"config.json 缺少必要欄位: {missing}")
+        raise ValueError(f"config.dat 缺少必要欄位: {missing}")
     return cfg
 
 try:
