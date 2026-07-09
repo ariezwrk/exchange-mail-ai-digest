@@ -1,7 +1,7 @@
 # 使用者教學（ScanMailbox 郵件摘要機器人）
 
 這份文件不需要看懂程式碼，只教你「怎麼用」跟「設定要改的時候怎麼改」。
-如果你想了解程式內部怎麼運作，請看 [`README.md`](README.md) 跟 [`VERSION_EVOLUTION.md`](VERSION_EVOLUTION.md)。
+如果你想了解程式內部怎麼運作，請看 [`README.md`](README.md)。
 
 ## 這是什麼
 

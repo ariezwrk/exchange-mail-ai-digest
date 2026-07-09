@@ -155,6 +155,5 @@ python ScanMailbox.py
 
 13. 機密設定改用 Windows DPAPI（機器層級）加密儲存為 `config.dat`，不再是明文 `config.json`；
     新增 `config_crypto.py`（加解密邏輯）與 `config_tool.py`（`encrypt`/`edit`/`show` CLI）
-14. 新增 `VERSION_EVOLUTION.md`（版本演進學習筆記，含每次優化的原理層/模型層/操作層拆解）
-    與 `versions/v0_original.py`（最初版本存檔，機密已替換為佔位符）
+14. 新增 `versions/v0_original.py`（最初版本存檔，機密已替換為佔位符）
 15. 新增 `USER_GUIDE.md`（面向操作者的使用教學，不需要懂程式碼）
